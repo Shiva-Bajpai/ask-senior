@@ -1,0 +1,229 @@
+/* AI interview motion. Colours come only from the Ask Senior tokens. */
+
+/* Sen's stage: soft rings that breathe while Sen talks or listens. */
+.iv-stage { position: relative; display: grid; place-items: center; }
+.iv-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 9999px;
+  border: 1.5px solid var(--iv-c, var(--accent));
+  opacity: 0;
+}
+.iv-stage[data-mode="speaking"] .iv-ring { animation: iv-ring 2.4s ease-out infinite; }
+.iv-stage[data-mode="listening"] .iv-ring { animation: iv-ring 3.6s ease-out infinite; border-style: dashed; }
+.iv-stage[data-mode="thinking"] .iv-ring { animation: iv-ring 1.4s ease-out infinite; }
+.iv-ring:nth-child(2) { animation-delay: 0.8s !important; }
+.iv-ring:nth-child(3) { animation-delay: 1.6s !important; }
+@keyframes iv-ring {
+  0% { transform: scale(0.55); opacity: 0.55; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+/* Voice bars */
+.iv-bars { display: inline-flex; align-items: center; gap: 3px; height: 22px; }
+.iv-bars i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 9999px;
+  background: currentColor;
+  transform: scaleY(0.2);
+  transform-origin: center;
+}
+.iv-bars[data-on="true"] i { animation: iv-bar 0.9s ease-in-out infinite; }
+.iv-bars i:nth-child(2) { animation-delay: 0.12s; }
+.iv-bars i:nth-child(3) { animation-delay: 0.26s; }
+.iv-bars i:nth-child(4) { animation-delay: 0.05s; }
+.iv-bars i:nth-child(5) { animation-delay: 0.34s; }
+.iv-bars i:nth-child(6) { animation-delay: 0.19s; }
+.iv-bars i:nth-child(7) { animation-delay: 0.08s; }
+@keyframes iv-bar {
+  0%, 100% { transform: scaleY(0.2); }
+  50% { transform: scaleY(1); }
+}
+
+/* Content rising in, with a stagger set by --i */
+.iv-rise { animation: iv-rise 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes iv-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* A highlighter sweep for skills Sen finds in the job description */
+.iv-mark { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 28%, transparent) 0) no-repeat; background-size: 0% 100%; animation: iv-mark 700ms ease-out forwards; animation-delay: var(--d, 0ms); }
+@keyframes iv-mark { to { background-size: 100% 100%; } }
+
+/* Thinking log line */
+.iv-line { animation: iv-line 360ms ease-out both; }
+@keyframes iv-line {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Scan bar across the JD while Sen reads it */
+.iv-scan { position: absolute; left: 0; right: 0; height: 36px; pointer-events: none; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--accent) 16%, transparent), transparent); animation: iv-scan 2.2s ease-in-out infinite alternate; }
+@keyframes iv-scan { from { top: -8%; } to { top: 92%; } }
+
+/* Score ring and bars filling in */
+.iv-ring-fill { transition: stroke-dashoffset 1.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.iv-grow { transform-origin: left; animation: iv-grow 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
+@keyframes iv-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.iv-pop { animation: iv-pop 520ms cubic-bezier(0.3, 1.5, 0.5, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes iv-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+
+/* Joining countdown number */
+.iv-count { animation: iv-count 1s ease-in-out both; }
+@keyframes iv-count {
+  0% { opacity: 0; transform: scale(0.6); }
+  25% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+/* Blinking caret while Sen types the question */
+.iv-caret::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: var(--accent); animation: iv-blink 0.9s steps(1) infinite; }
+@keyframes iv-blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-ring, .iv-bars i, .iv-rise, .iv-mark, .iv-line, .iv-scan, .iv-grow, .iv-pop, .iv-count, .iv-caret::after { animation: none !important; }
+  .iv-rise, .iv-line, .iv-pop, .iv-grow { opacity: 1; transform: none; }
+  .iv-mark { background-size: 100% 100%; }
+  .iv-ring-fill { transition: none; }
+  .iv-bars i { transform: scaleY(0.6); }
+}
+
+/* Sen's tick: the same soft rounded shape as Sen, a check that draws itself, and one ripple. */
+.iv-tick {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 32%;
+  color: #fff;
+  background: var(--accent-solid);
+  animation: iv-tick-pop 460ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.iv-tick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  animation: iv-tick-ripple 700ms ease-out 120ms both;
+}
+@keyframes iv-tick-pop {
+  0% { transform: scale(0.4) rotate(-12deg); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes iv-tick-ripple {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iv-tick, .iv-tick::after { animation: none !important; }
+}
+
+
+/* Dev, the interviewer: a speech-bubble character with no mouth, who gently bobs while he talks. */
+.dv { display: inline-block; flex-shrink: 0; }
+.dv svg { display: block; overflow: visible; }
+.dv-head { transform-box: fill-box; transform-origin: 50% 100%; }
+.dv[data-state="idle"] .dv-head { animation: dv-breathe 3.6s ease-in-out infinite; }
+.dv[data-state="listening"] .dv-head { animation: dv-nod 3.2s ease-in-out infinite; }
+.dv[data-state="speaking"] .dv-head { animation: dv-talk 1.1s ease-in-out infinite; }
+.dv[data-state="thinking"] .dv-pupils { transform: translate(1px, -1.4px); }
+.dv-eye { transform-box: fill-box; transform-origin: center; animation: dv-blink 5s infinite; }
+.dv-eye:nth-of-type(2) { animation-delay: 0.02s; }
+@keyframes dv-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+@keyframes dv-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.98); } }
+@keyframes dv-nod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(0.9px); } }
+@keyframes dv-talk { 0%, 100% { transform: translateY(0) rotate(0) scale(1); } 50% { transform: translateY(-0.6px) rotate(-0.8deg) scale(1.015); } }
+
+/* Hand-over: the next speaker slides in */
+.iv-enter { animation: iv-enter 560ms cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+@keyframes iv-enter { from { opacity: 0; transform: translateY(14px) scale(0.92); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-head, .dv-eye, .iv-enter { animation: none !important; }
+}
+
+
+/* The answer box: a brand-blue gradient ring circles it while Dev is hearing you. */
+@property --iv-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.iv-glow { position: relative; border-radius: 1rem; isolation: isolate; }
+.iv-glow::before,
+.iv-glow::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 1.1rem;
+  background: conic-gradient(from var(--iv-a), rgb(56 189 248 / 0.6), #00a3ff, rgb(0 114 194 / 0.85), rgb(122 215 255 / 0.8), rgb(56 189 248 / 0.6));
+  opacity: 0;
+  transition: opacity 300ms ease;
+  animation: iv-spin 3.2s linear infinite;
+  pointer-events: none;
+}
+.iv-glow::after { filter: blur(12px); z-index: -1; inset: -3px; }
+.iv-glow::before { z-index: 0; }
+.iv-glow[data-on="true"]::before { opacity: 1; }
+.iv-glow[data-on="true"]::after { opacity: 0.3; }
+.iv-glow > div { position: relative; z-index: 1; }
+@keyframes iv-spin { to { --iv-a: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .iv-glow::before, .iv-glow::after { animation: none !important; }
+}
+
+
+
+
+/* Dev looks away while Sen whispers a hint, so it is clear he is not hearing it. */
+.dv-brow { transition: transform 0.3s ease; transform-box: fill-box; transform-origin: center; }
+.dv[data-state="thinking"] .dv-brow { transform: translateY(-1.2px) rotate(-4deg); }
+.dv-closed { opacity: 0; transition: opacity 0.25s ease; }
+.dv[data-state="away"] .dv-closed { opacity: 1; }
+.dv[data-state="away"] .dv-eye { opacity: 0; animation: none; }
+.dv[data-state="away"] .dv-head { transform: rotate(-5deg); transition: transform 0.5s ease; }
+
+/* Sen's thought bubble: three dots rise and grow, then the bubble opens. */
+.iv-tdot { animation: iv-tdot 420ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes iv-tdot { from { opacity: 0; transform: translateY(8px) scale(0.2); } to { opacity: 1; transform: none; } }
+.iv-thought { transform-origin: 6% 100%; animation: iv-thought 520ms cubic-bezier(0.2, 0.9, 0.2, 1) 620ms both; }
+@keyframes iv-thought { from { opacity: 0; transform: scale(0.55); } to { opacity: 1; transform: none; } }
+.iv-lean { transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1); transform: rotate(-7deg) translateX(-4px); }
+@media (prefers-reduced-motion: reduce) {
+  .iv-tdot, .iv-thought { animation: none !important; }
+  .iv-lean, .dv[data-state="away"] .dv-head { transition: none; }
+}
+
+
+/* Dev hums while Sen whispers: little notes float up from beside his head. */
+.iv-note { position: absolute; font-weight: 600; line-height: 1; animation: iv-note 2.4s ease-in-out infinite; opacity: 0; }
+@keyframes iv-note {
+  0% { opacity: 0; transform: translate(0, 6px) rotate(-8deg) scale(0.8); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(10px, -26px) rotate(10deg) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iv-note { animation: none; opacity: 0.8; }
+}
+
+
+/* Dev taps his tablet while he talks. */
+.dv-point { transform-box: fill-box; transform-origin: 0% 50%; }
+.dv[data-state="speaking"] .dv-point { animation: dv-tap 0.8s ease-in-out infinite; }
+@keyframes dv-tap { 0%, 100% { transform: translate(0, 0); } 45% { transform: translate(2.2px, -1.6px); } 60% { transform: translate(0.4px, 0.4px); } }
+@media (prefers-reduced-motion: reduce) { .dv-point { animation: none !important; } }
+
+
+/* Dev's brows: they lift when he listens and bounce when he talks. */
+.dv[data-state="listening"] .dv-brow { transform: translateY(-1.6px); }
+.dv[data-state="speaking"] .dv-brow { animation: dv-brow 1.1s ease-in-out infinite; }
+.dv[data-state="speaking"] .dv-brow-b { animation-delay: 0.35s; }
+@keyframes dv-brow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .dv[data-state="speaking"] .dv-brow { animation: none; } }

@@ -1,0 +1,522 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant collapsed (&:where([data-sidebar="collapsed"] *));
+
+:root {
+  color-scheme: light;
+  /* Knowledge-map strokes: the generic line colours vanish on white, so the map gets its own. */
+  --map-edge: oklch(0.8 0.01 270);
+  --map-node: oklch(0.55 0.014 270);
+  --canvas: oklch(0.982 0.001 270);
+  --panel: oklch(1 0 0);
+  --elevated: oklch(1 0 0);
+  --subtle: oklch(0.972 0.001 270);
+  --hover: oklch(0.955 0.002 270);
+  --active: oklch(0.944 0.002 270);
+  --line: oklch(0.928 0.002 270);
+  --line-strong: oklch(0.875 0.003 270);
+  --fg: oklch(0.205 0.004 270);
+  --fg-muted: oklch(0.43 0.005 270);
+  --fg-subtle: oklch(0.6 0.005 270);
+  --accent: #00a3ff;
+  --accent-hover: #0090e6;
+  --accent-soft: #e8f6ff;
+  --accent-fg: #0072c2;
+  --accent-solid: #0072c2;
+  --on-accent: #ffffff;
+  --streak: oklch(0.68 0.175 50);
+  --success: oklch(0.6 0.13 158);
+  --danger: oklch(0.58 0.2 27);
+  --sh-panel: 0 1px 2px oklch(0.2 0.02 262 / 0.04), 0 0 0 1px var(--line);
+  --sh-raised: 0 1px 2px oklch(0.2 0.02 262 / 0.06), 0 0 0 1px oklch(0.2 0.02 262 / 0.05);
+  --sh-pop: 0 16px 40px -12px oklch(0.2 0.02 262 / 0.22), 0 4px 10px -4px oklch(0.2 0.02 262 / 0.08);
+  --scrim: oklch(0.2 0.02 262 / 0.28);
+  --tier-pupil: oklch(0.66 0.085 165);
+  --tier-pupil-fg: oklch(0.46 0.085 165);
+  --tier-pupil-deep: oklch(0.36 0.06 165);
+  --tier-pupil-light: oklch(0.88 0.07 165);
+  --tier-specialist: oklch(0.65 0.12 245);
+  --tier-specialist-fg: oklch(0.47 0.12 245);
+  --tier-specialist-deep: oklch(0.36 0.09 245);
+  --tier-specialist-light: oklch(0.88 0.06 245);
+  --tier-expert: oklch(0.6 0.12 285);
+  --tier-expert-fg: oklch(0.46 0.13 285);
+  --tier-expert-deep: oklch(0.35 0.1 285);
+  --tier-expert-light: oklch(0.88 0.06 285);
+  --tier-master: oklch(0.77 0.12 80);
+  --tier-master-fg: oklch(0.5 0.105 80);
+  --tier-master-deep: oklch(0.38 0.07 80);
+  --tier-master-light: oklch(0.92 0.08 80);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --map-edge: oklch(0.46 0.01 270);
+  --map-node: oklch(0.76 0.01 270);
+  /* Surfaces swapped: sidebar is the lighter shade, main area the darker one.
+     Original values were canvas oklch(0.145 0.002 270) and panel oklch(0.172 0.003 270). */
+  --canvas: oklch(0.172 0.003 270);
+  --panel: oklch(0.145 0.002 270);
+  --elevated: oklch(0.2 0.003 270);
+  --subtle: oklch(0.205 0.003 270);
+  --hover: oklch(0.225 0.003 270);
+  --active: oklch(0.245 0.003 270);
+  --line: oklch(0.25 0.003 270);
+  --line-strong: oklch(0.315 0.004 270);
+  --fg: oklch(0.965 0.002 270);
+  --fg-muted: oklch(0.76 0.004 270);
+  --fg-subtle: oklch(0.585 0.005 270);
+  --accent: #1aadff;
+  --accent-hover: #4dbeff;
+  --accent-soft: #0b2a3d;
+  --accent-fg: #6cc9ff;
+  --accent-solid: #0a74c9;
+  --on-accent: #ffffff;
+  --streak: oklch(0.76 0.16 58);
+  --success: oklch(0.72 0.14 158);
+  --danger: oklch(0.7 0.17 27);
+  --sh-panel: 0 0 0 1px var(--line);
+  --sh-raised: 0 1px 2px oklch(0 0 0 / 0.3), 0 0 0 1px oklch(1 0 0 / 0.06);
+  --sh-pop: 0 18px 44px -12px oklch(0 0 0 / 0.6), 0 0 0 1px oklch(1 0 0 / 0.07);
+  --scrim: oklch(0 0 0 / 0.5);
+  --tier-pupil: oklch(0.74 0.09 165);
+  --tier-pupil-fg: oklch(0.84 0.08 165);
+  --tier-pupil-deep: oklch(0.34 0.06 165);
+  --tier-pupil-light: oklch(0.88 0.07 165);
+  --tier-specialist: oklch(0.72 0.12 245);
+  --tier-specialist-fg: oklch(0.84 0.09 245);
+  --tier-specialist-deep: oklch(0.34 0.09 245);
+  --tier-specialist-light: oklch(0.88 0.06 245);
+  --tier-expert: oklch(0.7 0.12 285);
+  --tier-expert-fg: oklch(0.85 0.09 285);
+  --tier-expert-deep: oklch(0.34 0.1 285);
+  --tier-expert-light: oklch(0.88 0.06 285);
+  --tier-master: oklch(0.82 0.12 80);
+  --tier-master-fg: oklch(0.88 0.09 80);
+  --tier-master-deep: oklch(0.38 0.07 80);
+  --tier-master-light: oklch(0.92 0.08 80);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-elevated: var(--elevated);
+  --color-subtle: var(--subtle);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-solid: var(--accent-solid);
+  --color-on-accent: var(--on-accent);
+  --color-streak: var(--streak);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-scrim: var(--scrim);
+
+  --shadow-panel: var(--sh-panel);
+  --shadow-raised: var(--sh-raised);
+  --shadow-pop: var(--sh-pop);
+
+  --animate-pop: pop 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade: fade 160ms ease-out;
+  --animate-slide-in: slide-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-hang-sway: hang-sway 7s ease-in-out infinite;
+  --animate-sen-peek: sen-peek 4.5s ease-in-out infinite;
+  --animate-hand-wave: hand-wave 3.4s ease-in-out infinite;
+  --animate-hand-marks: hand-marks 3.4s ease-in-out infinite;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0.6;
+      transform: translateX(24px);
+    }
+  }
+  /* a card hanging from two strings */
+  @keyframes hang-sway {
+    0%, 100% { transform: rotate(-1.4deg); }
+    50% { transform: rotate(1.4deg); }
+  }
+  /* Sen pulling himself up to peek over an edge */
+  @keyframes sen-peek {
+    0%, 100% { transform: translateY(2px); }
+    45%, 60% { transform: translateY(-3px); }
+  }
+  /* a hello wave: a quick flutter, then a long rest */
+  @keyframes hand-wave {
+    0%, 52%, 100% { transform: rotate(0deg); }
+    8% { transform: rotate(16deg); }
+    16% { transform: rotate(-10deg); }
+    24% { transform: rotate(16deg); }
+    32% { transform: rotate(-8deg); }
+    40% { transform: rotate(12deg); }
+    46% { transform: rotate(-3deg); }
+  }
+  @keyframes hand-marks {
+    0%, 4%, 50%, 100% { opacity: 0; }
+    14%, 40% { opacity: 0.55; }
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.pin-tile {
+  background: oklch(0.935 0.04 var(--h));
+  color: oklch(0.45 0.13 var(--h));
+}
+[data-theme="dark"] .pin-tile {
+  background: oklch(0.3 0.06 var(--h));
+  color: oklch(0.86 0.09 var(--h));
+}
+
+.icon-draw > * {
+  stroke-dasharray: 1;
+}
+[data-active="true"] .icon-draw {
+  animation: icon-settle 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+[data-active="true"] .icon-draw > * {
+  animation: icon-draw 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
+}
+[data-active="true"] .icon-draw > :nth-child(2) {
+  animation-delay: 140ms;
+}
+[data-active="true"] .icon-draw > :nth-child(n + 3) {
+  animation-delay: 260ms;
+}
+@keyframes icon-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  22%,
+  78% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-active="true"] .icon-draw,
+  [data-active="true"] .icon-draw > * {
+    animation: none;
+  }
+}
+@keyframes icon-settle {
+  from {
+    transform: scale(0.82) rotate(-6deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+:root {
+  --ai-gradient: linear-gradient(135deg, #00a3ff 0%, #6d7cff 55%, #c06cf0 100%);
+}
+
+.ai-gradient-bg {
+  background: var(--ai-gradient);
+}
+
+
+.sen-glint {
+  transform-box: view-box;
+  animation: sen-glint 1.4s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+@keyframes sen-glint {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sen-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sen-bulb 1.1s ease-in-out infinite;
+}
+@keyframes sen-bulb {
+  0%, 100% { transform: scale(0.8); opacity: 0.35; }
+  50% { transform: scale(1.35); opacity: 0.8; }
+}
+
+/* The dashed trail on the contest climb drifts uphill, slowly. */
+.climb-trail {
+  animation: climb-trail 4s linear infinite;
+}
+@keyframes climb-trail {
+  to { stroke-dashoffset: -16; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .climb-trail { animation: none; }
+}
+
+/* Sen's thought-bubble dots pulse one after another while it thinks. */
+.sen-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sen-dot 1.1s ease-in-out infinite;
+}
+@keyframes sen-dot {
+  0%, 100% { opacity: 0.2; transform: scale(0.7) translateY(0); }
+  50% { opacity: 1; transform: scale(1.1) translateY(-1.5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sen-dot { animation: none; }
+}
+
+.sen-shimmer {
+  background: linear-gradient(90deg, var(--fg-subtle) 0%, var(--fg) 45%, var(--fg-subtle) 90%) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sen-shimmer 1.8s linear infinite;
+}
+@keyframes sen-shimmer {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -110% 0;
+  }
+}
+
+.sen-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background: var(--accent);
+  animation: sen-caret 0.9s steps(2, jump-none) infinite;
+}
+@keyframes sen-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.room-band {
+  background:
+    radial-gradient(120% 140% at 100% 0%, oklch(0.9 0.07 calc(var(--h) + 40)) 0%, transparent 60%),
+    linear-gradient(135deg, oklch(0.95 0.04 var(--h)), oklch(0.925 0.05 var(--h)));
+}
+[data-theme="dark"] .room-band {
+  background:
+    radial-gradient(110% 150% at 100% 0%, oklch(0.5 0.15 calc(var(--h) + 40) / 0.75) 0%, transparent 62%),
+    linear-gradient(135deg, oklch(0.36 0.1 var(--h)), oklch(0.27 0.07 var(--h)));
+}
+
+:root {
+  --syn-keyword: oklch(0.5 0.17 305);
+  --syn-string: oklch(0.52 0.13 158);
+  --syn-number: oklch(0.58 0.15 55);
+  --syn-func: oklch(0.5 0.15 250);
+  --syn-type: oklch(0.52 0.11 195);
+  --syn-meta: oklch(0.55 0.17 350);
+}
+:root[data-theme="dark"] {
+  --syn-keyword: oklch(0.76 0.13 305);
+  --syn-string: oklch(0.8 0.13 158);
+  --syn-number: oklch(0.8 0.13 65);
+  --syn-func: oklch(0.78 0.12 250);
+  --syn-type: oklch(0.8 0.1 195);
+  --syn-meta: oklch(0.78 0.13 350);
+}
+
+
+/* Primary button that feels good to press: lit from above, lifts on hover, sinks on press. */
+/* The one primary button, used everywhere: lit blue, white text, a soft shine on hover.
+   .btn-tactile and .l2-chip-primary are the same style under their older names. */
+.btn-primary,
+.btn-tactile,
+.l2-chip-primary {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(180deg, #1f8fe0 0%, #0a72c4 60%, #0862ad 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -1px 0 rgb(0 0 0 / 0.16), 0 1px 3px rgb(8 98 173 / 0.4);
+  transition: box-shadow 200ms, filter 200ms, transform 150ms;
+}
+.btn-primary::after,
+.btn-tactile::after,
+.l2-chip-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.btn-primary:hover:not(:disabled),
+.btn-tactile:hover:not(:disabled),
+.l2-chip-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.32), inset 0 -1px 0 rgb(0 0 0 / 0.16), 0 3px 8px rgb(8 98 173 / 0.45);
+}
+.btn-primary:hover:not(:disabled)::after,
+.btn-tactile:hover:not(:disabled)::after,
+.l2-chip-primary:hover:not(:disabled)::after {
+  opacity: 1;
+  animation: btn-shine 700ms ease-out;
+}
+.btn-primary:active:not(:disabled),
+.btn-tactile:active:not(:disabled),
+.l2-chip-primary:active:not(:disabled) {
+  filter: brightness(0.97);
+}
+.btn-primary:focus-visible,
+.btn-tactile:focus-visible,
+.l2-chip-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px #0a72c4;
+}
+.btn-primary:disabled,
+.btn-tactile:disabled,
+.l2-chip-primary:disabled {
+  cursor: not-allowed;
+  background: var(--active);
+  color: var(--fg-subtle);
+  box-shadow: none;
+}
+.btn-primary:disabled::after,
+.btn-tactile:disabled::after { display: none; }
+@keyframes btn-shine { to { left: 130%; } }
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover:not(:disabled)::after,
+  .btn-tactile:hover:not(:disabled)::after,
+  .l2-chip-primary:hover:not(:disabled)::after { animation: none; opacity: 0; }
+  .btn-tactile:hover:not(:disabled),
+  .btn-tactile:active:not(:disabled) { transform: none; }
+}
+
+
+/* Sidebar fully hidden (⌘B cycles full, icons, hidden). The topbar shows the way back. */
+html[data-sidebar="hidden"] aside[aria-label="Sidebar"] { display: none !important; }
+
+/* "Notify me" -> "Noted": the button pops, and the tick draws itself. The bell rings on hover. */
+.noted-btn {
+  animation: noted-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.noted-btn .icon-draw > * {
+  stroke-dashoffset: 1;
+  animation: noted-draw 380ms 120ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.notify-btn:hover .bell {
+  transform-origin: 50% 15%;
+  animation: bell-ring 650ms ease-in-out;
+}
+@keyframes noted-pop {
+  0% { transform: scale(0.9); }
+  55% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes noted-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes bell-ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-16deg); }
+  40% { transform: rotate(13deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noted-btn,
+  .notify-btn:hover .bell { animation: none; }
+  .noted-btn .icon-draw > * { animation: none; stroke-dashoffset: 0; }
+}
+
+/* Beam ring: a slow brand-blue gradient light that circles a round button (the Home prompt's send button). */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.l2-beam-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  padding: 1.5px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 150deg, #7dd3fc 215deg, #00a3ff 265deg, #0a72c4 315deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: l2-beam-spin 6s linear infinite;
+}
+@keyframes l2-beam-spin {
+  to { --beam-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .l2-beam-ring::before { animation: none; --beam-angle: 200deg; }
+}

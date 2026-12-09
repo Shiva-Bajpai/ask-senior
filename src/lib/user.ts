@@ -1,0 +1,22 @@
+export const currentUser = {
+  name: "Shiva Bajpai",
+  handle: "shivabajpai",
+  initials: "SB",
+  avatar: "/shiva.png",
+  streak: 12,
+  bestStreak: 41,
+  freezes: 2,
+  week: [
+    { day: "Mon", state: "done" },
+    { day: "Tue", state: "done" },
+    { day: "Wed", state: "frozen" },
+    { day: "Thu", state: "done" },
+    { day: "Fri", state: "done" },
+    { day: "Sat", state: "done" },
+    { day: "Today", state: "today" },
+  ] as { day: string; state: "done" | "frozen" | "today" }[],
+  minutesToKeepStreak: 12,
+  xp: 1240,
+  plan: "Free",
+  role: "staff" as "learner" | "staff",
+};

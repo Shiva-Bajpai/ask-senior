@@ -1,0 +1,284 @@
+/* Motion + surface primitives for the AI-native learning experience (v2).
+   Colours come only from the Ask Senior tokens in globals.css. */
+
+/* ---------- Sen presence (the real Sen mark) ---------- */
+.l2-sen { position: relative; display: inline-block; flex-shrink: 0; border-radius: 28%; }
+.l2-sen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+.l2-sen[data-state="thinking"]::after,
+.l2-sen[data-state="searching"]::after { opacity: 1; animation: l2-ping 1.3s ease-out infinite; }
+.l2-sen[data-state="searching"]::after { animation-duration: 0.8s; }
+.l2-sen[data-state="speaking"] { filter: drop-shadow(0 0 8px rgb(0 163 255 / 0.35)); }
+.l2-sen[data-state="cheer"] { animation: l2-hop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both; filter: drop-shadow(0 0 10px rgb(109 124 255 / 0.5)); }
+@keyframes l2-hop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-22%) scale(1.08, 0.94); }
+  60% { transform: translateY(0) scale(0.95, 1.06); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* ---------- AI glow border (composer, hero input) ---------- */
+@property --l2-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.l2-glow {
+  position: relative;
+}
+/* Brand scope: the AI surfaces (headline, prompt ring, send button) in the brand's own blues, not the generic blue-to-violet. */
+.l2-brand {
+  --ai-gradient: linear-gradient(135deg, #38bdf8 0%, #00a3ff 50%, #0072c2 100%);
+  --l2-c1: #38bdf8;
+  --l2-c2: #00a3ff;
+  --l2-c3: #0072c2;
+}
+.l2-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--l2-angle), var(--l2-c1, #00a3ff), var(--l2-c2, #6d7cff), var(--l2-c3, #c06cf0), var(--l2-c1, #00a3ff));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  animation: l2-spin 6s linear infinite;
+  transition: opacity 0.25s;
+}
+.l2-glow:focus-within::before,
+.l2-glow[data-busy="true"]::before { opacity: 1; }
+.l2-glow::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--ai-gradient);
+  filter: blur(22px);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.l2-glow:focus-within::after,
+.l2-glow[data-busy="true"]::after { opacity: 0.22; }
+@keyframes l2-spin { to { --l2-angle: 360deg; } }
+
+/* ---------- text ---------- */
+.l2-ai-text {
+  background: var(--ai-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.l2-rise { animation: l2-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes l2-rise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+.l2-stream-caret {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 4px;
+  border-radius: 9999px;
+  background: var(--ai-gradient);
+  vertical-align: 0.05em;
+  animation: l2-breathe 0.9s ease-in-out infinite;
+}
+
+/* ---------- brain graph ---------- */
+.l2-node { transition: opacity 240ms, transform 240ms; transform-box: fill-box; transform-origin: center; }
+.l2-pick:hover > .l2-ring, .l2-pick:focus-visible > .l2-ring { opacity: 1; }
+.l2-ring { opacity: 0; transition: opacity 160ms; }
+.l2-float { animation: l2-float 7s ease-in-out infinite; }
+@keyframes l2-float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(var(--fx, 2px), var(--fy, -3px)); }
+}
+.l2-appear { animation: l2-appear 620ms cubic-bezier(0.34, 1.56, 0.64, 1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes l2-appear {
+  from { opacity: 0; transform: scale(0.2); }
+}
+.l2-ripple { animation: l2-ripple 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes l2-ripple {
+  from { opacity: 0.85; transform: scale(0.6); }
+  to { opacity: 0; transform: scale(3.2); }
+}
+.l2-flow { stroke-dasharray: 4 7; animation: l2-flow 1.3s linear infinite; }
+@keyframes l2-flow { to { stroke-dashoffset: -22; } }
+.l2-sun-ray { transform-box: fill-box; transform-origin: center; animation: l2-breathe 5s ease-in-out infinite; }
+.l2-pulse { transform-box: fill-box; transform-origin: center; opacity: 0; animation: l2-pulse 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+@keyframes l2-pulse {
+  0% { opacity: 0.55; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.7); }
+}
+.l2-edge-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: l2-edge 900ms ease-out forwards; }
+@keyframes l2-edge { to { stroke-dashoffset: 0; } }
+
+/* ---------- misc ---------- */
+.l2-shimmer-line {
+  background: linear-gradient(90deg, var(--line) 0%, var(--hover) 50%, var(--line) 100%) 0 0 / 220% 100%;
+  animation: sen-shimmer 1.6s linear infinite;
+}
+.l2-grid-bg {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.l2-float-up { animation: l2-floatup 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes l2-floatup {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  15% { opacity: 1; transform: translateY(0) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+
+/* confetti burst */
+.l2-burst { position: absolute; inset: 0; pointer-events: none; }
+.l2-burst i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--c);
+  animation: l2-fly 900ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: var(--d);
+}
+@keyframes l2-fly {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0.3); }
+}
+
+/* activity indicators */
+.l2-dots { display: inline-flex; gap: 3px; align-items: center; }
+.l2-dots i {
+  width: 6px; height: 6px; border-radius: 9999px;
+  background: var(--ai-gradient);
+  animation: l2-bounce 1s ease-in-out infinite;
+}
+.l2-dots i:nth-child(2) { animation-delay: 0.15s; }
+.l2-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes l2-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+.l2-radar {
+  position: relative; width: 18px; height: 18px; border-radius: 9999px;
+  border: 1.5px solid var(--accent); overflow: hidden;
+}
+.l2-radar::before {
+  content: ""; position: absolute; inset: 0;
+  background: conic-gradient(from 0deg, transparent 0 70%, rgb(0 163 255 / 0.55) 100%);
+  animation: l2-spin-ring 1s linear infinite;
+}
+.l2-radar::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px;
+  margin: -1.5px; border-radius: 9999px; background: var(--accent);
+}
+.l2-pen { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; }
+.l2-pen i {
+  width: 3px; border-radius: 2px; background: var(--ai-gradient);
+  animation: l2-wave 0.9s ease-in-out infinite;
+}
+.l2-pen i:nth-child(1) { animation-delay: 0s; }
+.l2-pen i:nth-child(2) { animation-delay: 0.12s; }
+.l2-pen i:nth-child(3) { animation-delay: 0.24s; }
+.l2-pen i:nth-child(4) { animation-delay: 0.36s; }
+@keyframes l2-wave {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+.l2-checkring {
+  width: 18px; height: 18px; border-radius: 9999px; border: 2px solid var(--accent);
+  animation: l2-ping 1.2s ease-out infinite;
+}
+@keyframes l2-ping {
+  0% { box-shadow: 0 0 0 0 rgb(0 163 255 / 0.5); }
+  100% { box-shadow: 0 0 0 9px rgb(0 163 255 / 0); }
+}
+.l2-draft { height: 8px; border-radius: 9999px; transform-origin: left; animation: l2-draw 1.6s ease-in-out infinite alternate; }
+@keyframes l2-draw { from { transform: scaleX(0.35); } to { transform: scaleX(1); } }
+
+
+/* Primary suggestion chip: brand gradient, inner highlight, and a soft shine that sweeps across on hover. */
+/* .l2-chip-primary, .btn-tactile and .btn-primary share one primary button style: see globals.css */
+
+/* Calm prompt bar: neutral border, one soft blue ring on focus. No rainbow. */
+.l2-composer { border-color: var(--line-strong, var(--line)); }
+.l2-composer:hover { border-color: color-mix(in oklab, var(--fg) 28%, var(--line)); }
+.l2-composer:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 14%, transparent), var(--shadow-raised, 0 1px 2px rgb(0 0 0 / 0.05)); }
+.l2-composer[data-busy="true"] { border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); }
+
+/* ---------- notebook editor ---------- */
+.l2-prose { position: relative; font-size: 17px; line-height: 1.75; color: var(--fg); outline: none; caret-color: var(--accent); min-height: 50dvh; word-break: break-word; }
+.l2-prose[data-empty="true"]:not(:has(h1, h2, h3, blockquote, ul, ol, pre, hr, img, table))::before { content: attr(data-placeholder); position: absolute; left: 0; top: 0; color: var(--fg-subtle); pointer-events: none; }
+.l2-prose h1 { font-size: 2rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.025em; margin: 1.5em 0 0.4em; }
+.l2-prose h2 { font-size: 1.5rem; line-height: 1.25; font-weight: 650; letter-spacing: -0.02em; margin: 1.4em 0 0.35em; }
+.l2-prose h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 650; letter-spacing: -0.01em; margin: 1.3em 0 0.3em; }
+.l2-prose p, .l2-prose div { margin: 0.3em 0; }
+.l2-prose ul { list-style: disc; padding-left: 1.5em; margin: 0.4em 0; }
+.l2-prose ol { list-style: decimal; padding-left: 1.5em; margin: 0.4em 0; }
+.l2-prose li { margin: 0.2em 0; padding-left: 0.2em; }
+.l2-prose blockquote { border-left: 3px solid var(--accent); padding: 0.15em 0 0.15em 1em; margin: 0.9em 0; color: var(--fg-muted); font-style: italic; }
+.l2-prose pre { background: var(--subtle); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0.9em 0; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-x: auto; }
+.l2-prose code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--subtle); border-radius: 6px; padding: 0.1em 0.35em; }
+.l2-prose pre code { background: none; padding: 0; }
+.l2-prose hr { border: 0; border-top: 1px solid var(--line-strong); margin: 1.6em 0; }
+.l2-prose mark { background: color-mix(in oklab, #fde047 55%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+.l2-prose ul.l2-todo { list-style: none; padding-left: 0; }
+.l2-prose ul.l2-todo li { position: relative; padding-left: 32px; }
+.l2-prose ul.l2-todo li::before { content: ""; position: absolute; left: 3px; top: 0.42em; width: 18px; height: 18px; border-radius: 6px; border: 1.6px solid var(--line-strong); background: var(--panel); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.l2-prose ul.l2-todo li[data-done="true"]::before { border-color: transparent; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.3 5 8.8 9.6 3.4'/%3E%3C/svg%3E") center / 12px no-repeat, linear-gradient(135deg, #34d399, #059669); }
+.l2-prose ul.l2-todo li[data-done="true"] { color: var(--fg-subtle); text-decoration: line-through; }
+
+/* A step you jumped to from "This session" glows for a moment so you can see where you landed. */
+@keyframes l2-flash-kf { 0% { background: color-mix(in oklab, var(--accent) 16%, transparent); } 100% { background: transparent; } }
+.l2-flash { animation: l2-flash-kf 1.4s ease-out; }
+
+/* Sen's legs, swinging over the edge of a card */
+@keyframes l2-leg-swing-a { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-1deg); } }
+@keyframes l2-leg-swing-b { 0%, 100% { transform: rotate(1deg); } 50% { transform: rotate(-10deg); } }
+.l2-leg-a { animation: l2-leg-swing-a 2.4s ease-in-out infinite; }
+.l2-leg-b { animation: l2-leg-swing-b 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .l2-leg-a, .l2-leg-b { animation: none; } }
+
+/* Sen's thought-trail: the dots breathe from white to black and back, one after another, climbing toward the bubble. */
+@keyframes l2-thought-kf {
+  0%, 100% { background: #ffffff; transform: scale(0.85); }
+  50% { background: #0b0f1a; transform: scale(1.15); }
+}
+.l2-thought-dot { background: #ffffff; box-shadow: 0 0 0 1px rgb(120 130 150 / 0.55); animation: l2-thought-kf 1.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .l2-thought-dot { animation: none; background: var(--panel); } }
+
+/* The quiet twin of .btn-tactile: same lit-from-above feel, lifts on hover, sinks on press, but light. */
+.btn-tactile-soft {
+  position: relative;
+  background: var(--panel);
+  color: var(--fg);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.06);
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms, background-color 180ms;
+}
+.btn-tactile-soft:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--subtle);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 5px 12px -6px rgb(0 0 0 / 0.2);
+}
+.btn-tactile-soft:active:not(:disabled) {
+  transform: scale(0.99);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.1), 0 0 0 1px var(--line-strong);
+}
+.btn-tactile-soft:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px #0a72c4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-tactile-soft:hover:not(:disabled), .btn-tactile-soft:active:not(:disabled) { transform: none; }
+}
